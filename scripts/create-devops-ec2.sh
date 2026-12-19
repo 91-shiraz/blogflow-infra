@@ -21,7 +21,7 @@ SG_NAME="${STUDENT_TAG}-devops-sg"
 ROLE_NAME="${STUDENT_TAG}-devops-role"
 INSTANCE_PROFILE_NAME="${STUDENT_TAG}-devops-profile"
 
-INSTANCE_TYPE="t3.medium"
+INSTANCE_TYPE="t3.micro"
 ROOT_VOLUME_SIZE=20
 
 KEY_FILE="${HOME}/.ssh/${KEY_NAME}.pem"
