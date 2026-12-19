@@ -1,5 +1,6 @@
 aws_region        = "ap-southeast-1"
 project_name      = "blogflow"
+student_name      = "shiraz"
 environment       = "dev"
 key_name          = "shiraz-devops-key"
 app_instance_type = "t3.micro"

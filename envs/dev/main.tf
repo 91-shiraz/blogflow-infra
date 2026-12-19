@@ -26,7 +26,7 @@ data "aws_security_group" "devops" {
 
   filter {
     name   = "tag:Student"
-    values = [var.project_name]
+    values = [var.student_name]
   }
 }
 
@@ -38,6 +38,7 @@ module "vpc" {
   source = "../../modules/vpc"
 
   project_name         = var.project_name
+  student_name         = var.student_name
   environment          = var.environment
   vpc_cidr             = var.vpc_cidr
   public_subnet_cidrs  = var.public_subnet_cidrs
@@ -49,6 +50,7 @@ module "security_groups" {
   source = "../../modules/security-groups"
 
   project_name             = var.project_name
+  student_name             = var.student_name
   environment              = var.environment
   vpc_id                   = module.vpc.vpc_id
   devops_security_group_id = data.aws_security_group.devops.id
@@ -59,6 +61,7 @@ module "frontend" {
   source = "../../modules/ec2"
 
   project_name       = var.project_name
+  student_name       = var.student_name
   environment        = var.environment
   component          = "frontend"
   ami_id             = data.aws_ssm_parameter.ubuntu_2204.value
@@ -72,6 +75,7 @@ module "backend" {
   source = "../../modules/ec2"
 
   project_name       = var.project_name
+  student_name       = var.student_name
   environment        = var.environment
   component          = "backend"
   ami_id             = data.aws_ssm_parameter.ubuntu_2204.value
@@ -85,6 +89,7 @@ module "rds" {
   source = "../../modules/rds"
 
   project_name       = var.project_name
+  student_name       = var.student_name
   environment        = var.environment
   private_subnet_ids = module.vpc.private_subnet_ids
   security_group_id  = module.security_groups.rds_security_group_id

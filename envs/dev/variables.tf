@@ -10,6 +10,12 @@ variable "project_name" {
   default     = "blogflow"
 }
 
+variable "student_name" {
+  description = "Student tag value"
+  type        = string
+  default     = "shiraz"
+}
+
 variable "environment" {
   description = "Deployment environment"
   type        = string

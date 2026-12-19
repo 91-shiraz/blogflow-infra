@@ -45,7 +45,7 @@ resource "aws_security_group" "frontend" {
   tags = {
     Name      = "${var.project_name}-${var.environment}-frontend-sg"
     Project   = "hackathon-01"
-    Student   = var.project_name
+    Student   = var.student_name
     Owner     = var.project_name
     Env       = var.environment
     ManagedBy = "terraform"
@@ -99,7 +99,7 @@ resource "aws_security_group" "backend" {
   tags = {
     Name      = "${var.project_name}-${var.environment}-backend-sg"
     Project   = "hackathon-01"
-    Student   = var.project_name
+    Student   = var.student_name
     Owner     = var.project_name
     Env       = var.environment
     ManagedBy = "terraform"
@@ -122,7 +122,7 @@ resource "aws_security_group" "rds" {
   tags = {
     Name      = "${var.project_name}-${var.environment}-rds-sg"
     Project   = "hackathon-01"
-    Student   = var.project_name
+    Student   = var.student_name
     Owner     = var.project_name
     Env       = var.environment
     ManagedBy = "terraform"

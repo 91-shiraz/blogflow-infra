@@ -1,4 +1,5 @@
 variable "project_name" { type = string }
+variable "student_name" { type = string }
 variable "environment" { type = string }
 variable "component" { type = string }
 variable "ami_id" { type = string }

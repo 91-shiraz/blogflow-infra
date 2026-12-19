@@ -15,7 +15,7 @@ resource "aws_instance" "this" {
   tags = {
     Name      = "${var.project_name}-${var.environment}-${var.component}"
     Project   = "hackathon-01"
-    Student   = var.project_name
+    Student   = var.student_name
     Env       = var.environment
     ManagedBy = "terraform"
   }

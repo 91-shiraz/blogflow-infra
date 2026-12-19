@@ -13,7 +13,7 @@ resource "aws_vpc" "main" {
   tags = {
     Name        = "${var.project_name}-${var.environment}-vpc"
     Project     = "hackathon-01"
-    Student     = var.project_name
+    Student     = var.student_name
     Environment = var.environment
     Env         = var.environment
     ManagedBy   = "terraform"
@@ -33,7 +33,7 @@ resource "aws_subnet" "public" {
     Name      = "${var.project_name}-${var.environment}-public-${count.index + 1}"
     Type      = "Public"
     Project   = "hackathon-01"
-    Student   = var.project_name
+    Student   = var.student_name
     Env       = var.environment
     ManagedBy = "terraform"
   }
@@ -51,7 +51,7 @@ resource "aws_subnet" "private" {
     Name      = "${var.project_name}-${var.environment}-private-${count.index + 1}"
     Type      = "Private"
     Project   = "hackathon-01"
-    Student   = var.project_name
+    Student   = var.student_name
     Env       = var.environment
     ManagedBy = "terraform"
   }
@@ -64,7 +64,7 @@ resource "aws_internet_gateway" "main" {
   tags = {
     Name      = "${var.project_name}-${var.environment}-igw"
     Project   = "hackathon-01"
-    Student   = var.project_name
+    Student   = var.student_name
     Env       = var.environment
     ManagedBy = "terraform"
   }
@@ -82,7 +82,7 @@ resource "aws_route_table" "public" {
   tags = {
     Name      = "${var.project_name}-${var.environment}-public-rt"
     Project   = "hackathon-01"
-    Student   = var.project_name
+    Student   = var.student_name
     Env       = var.environment
     ManagedBy = "terraform"
   }
@@ -103,7 +103,7 @@ resource "aws_route_table" "private" {
   tags = {
     Name      = "${var.project_name}-${var.environment}-private-rt"
     Project   = "hackathon-01"
-    Student   = var.project_name
+    Student   = var.student_name
     Env       = var.environment
     ManagedBy = "terraform"
   }

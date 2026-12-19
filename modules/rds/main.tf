@@ -5,7 +5,7 @@ resource "aws_db_subnet_group" "this" {
   tags = {
     Name      = "${var.project_name}-${var.environment}-rds-subnets"
     Project   = "hackathon-01"
-    Student   = var.project_name
+    Student   = var.student_name
     Env       = var.environment
     ManagedBy = "terraform"
   }
@@ -32,7 +32,7 @@ resource "aws_db_instance" "this" {
   tags = {
     Name      = "${var.project_name}-${var.environment}-rds"
     Project   = "hackathon-01"
-    Student   = var.project_name
+    Student   = var.student_name
     Env       = var.environment
     ManagedBy = "terraform"
   }
