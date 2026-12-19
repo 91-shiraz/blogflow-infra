@@ -1,0 +1,7 @@
+aws_region        = "ap-southeast-1"
+project_name      = "blogflow"
+environment       = "dev"
+key_name          = "shiraz-devops-key"
+app_instance_type = "t3.micro"
+database_name     = "blogflow"
+database_username = "blogflow"

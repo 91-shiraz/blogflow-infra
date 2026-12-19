@@ -49,3 +49,33 @@ variable "availability_zones" {
     "ap-southeast-1b"
   ]
 }
+
+variable "key_name" {
+  type        = string
+  description = "Existing EC2 key pair name"
+}
+
+variable "app_instance_type" {
+  type    = string
+  default = "t3.micro"
+}
+
+variable "backend_port" {
+  type    = number
+  default = 8000
+}
+
+variable "database_name" {
+  type    = string
+  default = "blogflow"
+}
+
+variable "database_username" {
+  type    = string
+  default = "blogflow"
+}
+
+variable "database_password" {
+  type      = string
+  sensitive = true
+}

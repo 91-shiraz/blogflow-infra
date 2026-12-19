@@ -12,8 +12,11 @@ resource "aws_vpc" "main" {
 
   tags = {
     Name        = "${var.project_name}-${var.environment}-vpc"
+    Project     = "hackathon-01"
+    Student     = var.project_name
     Environment = var.environment
-    Project     = var.project_name
+    Env         = var.environment
+    ManagedBy   = "terraform"
   }
 }
 
@@ -27,8 +30,12 @@ resource "aws_subnet" "public" {
   map_public_ip_on_launch = true
 
   tags = {
-    Name = "${var.project_name}-${var.environment}-public-${count.index + 1}"
-    Type = "Public"
+    Name      = "${var.project_name}-${var.environment}-public-${count.index + 1}"
+    Type      = "Public"
+    Project   = "hackathon-01"
+    Student   = var.project_name
+    Env       = var.environment
+    ManagedBy = "terraform"
   }
 }
 
@@ -41,8 +48,12 @@ resource "aws_subnet" "private" {
   availability_zone = var.availability_zones[count.index]
 
   tags = {
-    Name = "${var.project_name}-${var.environment}-private-${count.index + 1}"
-    Type = "Private"
+    Name      = "${var.project_name}-${var.environment}-private-${count.index + 1}"
+    Type      = "Private"
+    Project   = "hackathon-01"
+    Student   = var.project_name
+    Env       = var.environment
+    ManagedBy = "terraform"
   }
 }
 
@@ -51,7 +62,11 @@ resource "aws_internet_gateway" "main" {
   vpc_id = aws_vpc.main.id
 
   tags = {
-    Name = "${var.project_name}-${var.environment}-igw"
+    Name      = "${var.project_name}-${var.environment}-igw"
+    Project   = "hackathon-01"
+    Student   = var.project_name
+    Env       = var.environment
+    ManagedBy = "terraform"
   }
 }
 
@@ -65,7 +80,11 @@ resource "aws_route_table" "public" {
   }
 
   tags = {
-    Name = "${var.project_name}-${var.environment}-public-rt"
+    Name      = "${var.project_name}-${var.environment}-public-rt"
+    Project   = "hackathon-01"
+    Student   = var.project_name
+    Env       = var.environment
+    ManagedBy = "terraform"
   }
 }
 
@@ -82,7 +101,11 @@ resource "aws_route_table" "private" {
   vpc_id = aws_vpc.main.id
 
   tags = {
-    Name = "${var.project_name}-${var.environment}-private-rt"
+    Name      = "${var.project_name}-${var.environment}-private-rt"
+    Project   = "hackathon-01"
+    Student   = var.project_name
+    Env       = var.environment
+    ManagedBy = "terraform"
   }
 }
 

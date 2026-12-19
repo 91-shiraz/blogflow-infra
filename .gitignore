@@ -8,8 +8,9 @@
 *.tfstate.backup
 
 # Terraform variable files
-*.tfvars
 *.tfvars.json
+**/*.tfvars
+!envs/dev/dev.tfvars
 
 # Terraform plan files
 *.tfplan
@@ -32,3 +33,6 @@ override.tf.json
 
 # OS files
 .DS_Store
+*.swp
+*.swo
+*~
