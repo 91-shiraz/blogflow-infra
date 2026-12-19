@@ -62,6 +62,30 @@ publishes outputs and provides a parameterized approved destroy option.
 
 RDS is in private subnets and is not publicly accessible.
 
+## Pause/resume DEV without deleting resources
+
+From the laptop:
+
+```bash
+AWS_REGION=ap-southeast-1 ./scripts/pause-dev.sh
+AWS_REGION=ap-southeast-1 ./scripts/resume-dev.sh
+```
+
+These scripts stop/start project EC2 instances (including the DevOps EC2) and
+RDS instances tagged `Project=hackathon-01`. They do **not** run Terraform
+destroy and do not delete VPC, subnets, security groups, instances or databases.
+
+RDS must be in a supported state (normally `available` to stop and `stopped` to
+start). AWS can restart stopped RDS instances after its managed stop-duration
+period, so this is a pause mechanism, not permanent offline storage.
+
+Stopping EC2 instances may release/change automatically assigned public IPs.
+Use Elastic IPs or update Jenkins targets/DNS after restart if public addresses
+must remain stable.
+
+Do not run `pause-dev.sh` from the DevOps EC2 if you need to run resume locally:
+it will stop that EC2 and SSH will disconnect.
+
 ## DevOps placement note
 
 If the DevOps EC2 is created in the default VPC by the D1 AWS CLI script while
