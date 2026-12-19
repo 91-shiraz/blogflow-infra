@@ -20,19 +20,19 @@ resource "aws_security_group" "frontend" {
   }
 
   ingress {
-    description     = "SSH from DevOps"
-    from_port       = 22
-    to_port         = 22
-    protocol        = "tcp"
-    security_groups = [var.devops_security_group_id]
+    description = "SSH from DevOps public IP"
+    from_port   = 22
+    to_port     = 22
+    protocol    = "tcp"
+    cidr_blocks = [var.devops_cidr]
   }
 
   ingress {
-    description     = "node_exporter from DevOps"
-    from_port       = 9100
-    to_port         = 9100
-    protocol        = "tcp"
-    security_groups = [var.devops_security_group_id]
+    description = "node_exporter from DevOps public IP"
+    from_port   = 9100
+    to_port     = 9100
+    protocol    = "tcp"
+    cidr_blocks = [var.devops_cidr]
   }
 
   egress {
@@ -74,19 +74,19 @@ resource "aws_security_group" "backend" {
   }
 
   ingress {
-    description     = "SSH from DevOps"
-    from_port       = 22
-    to_port         = 22
-    protocol        = "tcp"
-    security_groups = [var.devops_security_group_id]
+    description = "SSH from DevOps public IP"
+    from_port   = 22
+    to_port     = 22
+    protocol    = "tcp"
+    cidr_blocks = [var.devops_cidr]
   }
 
   ingress {
-    description     = "node_exporter from DevOps"
-    from_port       = 9100
-    to_port         = 9100
-    protocol        = "tcp"
-    security_groups = [var.devops_security_group_id]
+    description = "node_exporter from DevOps public IP"
+    from_port   = 9100
+    to_port     = 9100
+    protocol    = "tcp"
+    cidr_blocks = [var.devops_cidr]
   }
 
   egress {

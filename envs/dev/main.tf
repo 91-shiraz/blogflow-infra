@@ -13,23 +13,6 @@ provider "aws" {
   region = var.aws_region
 }
 
-data "aws_security_group" "devops" {
-  filter {
-    name   = "tag:Project"
-    values = ["hackathon-01"]
-  }
-
-  filter {
-    name   = "tag:Env"
-    values = ["devops"]
-  }
-
-  filter {
-    name   = "tag:Student"
-    values = [var.student_name]
-  }
-}
-
 data "aws_ssm_parameter" "ubuntu_2204" {
   name = "/aws/service/canonical/ubuntu/server/22.04/stable/current/amd64/hvm/ebs-gp2/ami-id"
 }
@@ -49,12 +32,12 @@ module "vpc" {
 module "security_groups" {
   source = "../../modules/security-groups"
 
-  project_name             = var.project_name
-  student_name             = var.student_name
-  environment              = var.environment
-  vpc_id                   = module.vpc.vpc_id
-  devops_security_group_id = data.aws_security_group.devops.id
-  backend_port             = var.backend_port
+  project_name = var.project_name
+  student_name = var.student_name
+  environment  = var.environment
+  vpc_id       = module.vpc.vpc_id
+  devops_cidr  = "${var.devops_public_ip}/32"
+  backend_port = var.backend_port
 }
 
 module "frontend" {

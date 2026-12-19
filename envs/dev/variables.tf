@@ -16,6 +16,12 @@ variable "student_name" {
   default     = "shiraz"
 }
 
+variable "devops_public_ip" {
+  description = "Public IP of the DevOps EC2"
+  type        = string
+  default     = "47.128.66.77"
+}
+
 variable "environment" {
   description = "Deployment environment"
   type        = string

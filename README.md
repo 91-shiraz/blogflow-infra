@@ -61,3 +61,11 @@ publishes outputs and provides a parameterized approved destroy option.
 - `backend_private_ip`
 
 RDS is in private subnets and is not publicly accessible.
+
+## DevOps placement note
+
+If the DevOps EC2 is created in the default VPC by the D1 AWS CLI script while
+DEV application resources use a separate Terraform VPC, AWS cannot use the
+DevOps security group across VPCs. This configuration uses `devops_public_ip`
+as a /32 ingress source for SSH and node_exporter. A same-VPC deployment should
+prefer security-group chaining instead.
