@@ -1,7 +1,7 @@
 aws_region        = "ap-southeast-1"
 project_name      = "blogflow"
 student_name      = "shiraz"
-devops_public_ip  = "47.128.66.77"
+devops_public_ip  = "13.212.137.232"
 environment       = "dev"
 key_name          = "shiraz-devops-key"
 app_instance_type = "t3.micro"
