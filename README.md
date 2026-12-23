@@ -1,95 +1,58 @@
-# BlogFlow infrastructure
+# BlogFlow Infrastructure
 
-Terraform provisions the BlogFlow DEV network and application infrastructure.
-The DevOps EC2 is provisioned separately by `scripts/create-devops-ec2.sh` using AWS CLI.
+Terraform configuration for provisioning BlogFlow infrastructure on AWS.
 
-## Layout
+## Overview
 
-- `modules/vpc`: VPC, public/private subnets, internet gateway and route tables
-- `modules/security-groups`: frontend, backend and RDS security groups
-- `modules/ec2`: reusable frontend/backend EC2 instances
-- `modules/rds`: private MySQL RDS
-- `envs/dev`: DEV environment
-- `envs/prd`: future PRD placeholder
+This repository defines the infrastructure-as-code for the BlogFlow environment, including networking, compute, security, and database components. It is designed to be used with CI/CD (Jenkins) and environment-specific variable files.
+
+## Repository Structure
+
+- `modules/` - reusable Terraform modules (VPC, security groups, EC2, RDS, IAM, etc.)
+- `envs/dev/` - development environment configuration
+- `envs/prd/` - production placeholder (not provisioned in this phase)
+- `bootstrap/` - remote state/bootstrap resources
+- `scripts/` - operational helper scripts (pause/resume)
+- `Jenkinsfile` - infrastructure pipeline
 
 ## Prerequisites
 
-- AWS CLI authenticated
 - Terraform >= 1.5
-- DevOps EC2 security group tagged `Project=hackathon-01`, `Env=devops`, `Student=<project name>`
-- Existing EC2 key pair named in `envs/dev/dev.tfvars`
-- Remote S3 state bucket and Jenkins credentials
+- AWS CLI configured with appropriate credentials
+- Existing EC2 key pair for instance access
+- Remote state backend configured (S3) as per environment backend settings
 
-## Required Jenkins credentials (names only)
-
-- `blogflow-db-password`: RDS password
-
-Supply the password securely:
-
-```bash
-export TF_VAR_database_password='<provided-by-credential-store>'
-```
-
-Do not commit the password.
-
-## Validate
+## Usage (Local Validation)
 
 ```bash
 cd envs/dev
 terraform init -backend=false
-TF_VAR_database_password='validation-only' terraform validate
 terraform fmt -check -recursive
+TF_VAR_database_password='<set-via-secure-env>' terraform validate
 ```
 
-## DEV plan
+## Plan / Apply
+
+Provide sensitive values via environment variables or a secure credential store (never commit secrets).
 
 ```bash
 cd envs/dev
 terraform init
 terraform plan -var-file=dev.tfvars
+terraform apply -var-file=dev.tfvars
 ```
-
-The Jenkins infrastructure pipeline archives plans, requires approval for apply,
-publishes outputs and provides a parameterized approved destroy option.
 
 ## Outputs
 
-- `frontend_ip`
-- `backend_ip`
-- `rds_endpoint`
-- `frontend_private_ip`
-- `backend_private_ip`
+The DEV stack exports key values such as frontend/backend addresses, private IPs, and the RDS endpoint. Use `terraform output` in `envs/dev` to retrieve them.
 
-RDS is in private subnets and is not publicly accessible.
+## Operational Notes
 
-## Pause/resume DEV without deleting resources
+- `scripts/pause-dev.sh` and `scripts/resume-dev.sh` stop/start tagged DEV resources to reduce cost without destroying infrastructure.
+- Stopping EC2 instances may change public IPs unless Elastic IPs are used; update dependent configuration accordingly.
+- RDS may be automatically restarted by AWS after the managed stop window.
 
-From the laptop:
+## Security
 
-```bash
-AWS_REGION=ap-southeast-1 ./scripts/pause-dev.sh
-AWS_REGION=ap-southeast-1 ./scripts/resume-dev.sh
-```
-
-These scripts stop/start project EC2 instances (including the DevOps EC2) and
-RDS instances tagged `Project=hackathon-01`. They do **not** run Terraform
-destroy and do not delete VPC, subnets, security groups, instances or databases.
-
-RDS must be in a supported state (normally `available` to stop and `stopped` to
-start). AWS can restart stopped RDS instances after its managed stop-duration
-period, so this is a pause mechanism, not permanent offline storage.
-
-Stopping EC2 instances may release/change automatically assigned public IPs.
-Use Elastic IPs or update Jenkins targets/DNS after restart if public addresses
-must remain stable.
-
-Do not run `pause-dev.sh` from the DevOps EC2 if you need to run resume locally:
-it will stop that EC2 and SSH will disconnect.
-
-## DevOps placement note
-
-If the DevOps EC2 is created in the default VPC by the D1 AWS CLI script while
-DEV application resources use a separate Terraform VPC, AWS cannot use the
-DevOps security group across VPCs. This configuration uses `devops_public_ip`
-as a /32 ingress source for SSH and node_exporter. A same-VPC deployment should
-prefer security-group chaining instead.
+- Do not commit passwords, private keys, or tfvars containing secrets.
+- Supply credentials through environment variables or a secrets manager/CI credential store.
